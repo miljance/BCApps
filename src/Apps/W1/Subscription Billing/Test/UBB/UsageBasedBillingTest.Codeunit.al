@@ -6353,26 +6353,6 @@ codeunit 148153 "Usage Based Billing Test"
         UsageDataBilling.ModifyAll("Cost Amount from Unit Cost", false, false);
     end;
 
-    local procedure ResetPurchasePostingNoSeriesDateUsage()
-    var
-        NoSeriesLine: Record "No. Series Line";
-    begin
-        // Some localizations require the posting number series to be used in date order.
-        PurchSetup.Get();
-        NoSeriesLine.SetFilter("Series Code", '%1|%2', PurchSetup."Posted Receipt Nos.", PurchSetup."Posted Invoice Nos.");
-        NoSeriesLine.ModifyAll("Last Date Used", 0D);
-    end;
-
-    local procedure ResetSalesPostingNoSeriesDateUsage()
-    var
-        NoSeriesLine: Record "No. Series Line";
-    begin
-        // Some localizations require the posting number series to be used in date order.
-        SalesSetup.Get();
-        NoSeriesLine.SetFilter("Series Code", '%1|%2', SalesSetup."Posted Shipment Nos.", SalesSetup."Posted Invoice Nos.");
-        NoSeriesLine.ModifyAll("Last Date Used", 0D);
-    end;
-
     local procedure SetupUsageBasedCustomerContractForMonthlyRhythm(var PeriodStartDate: Date; var SupplierSubscriptionID: Text)
     begin
         ContractTestLibrary.InitContractsApp();

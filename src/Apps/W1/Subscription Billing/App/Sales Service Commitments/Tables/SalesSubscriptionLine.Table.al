@@ -625,7 +625,7 @@ table 8068 "Sales Subscription Line"
         SalesServiceCommitment.SetRange("Invoicing via", SalesServiceCommitment."Invoicing via"::Contract);
         if SalesServiceCommitment.FindSet() then
             repeat
-                if not IsSalesLineExcludedFromDocumentTotals(SalesServiceCommitment) then
+                if not IsSalesLineExcludedFromDocumentTotals() then
                     CreateTempSalesServiceCommitmentBuffForSalesServiceCommitment(SalesServiceCommitment, TempSalesServiceCommitmentBuff, UniqueRhythmDictionary);
             until SalesServiceCommitment.Next() = 0;
 
@@ -687,13 +687,10 @@ table 8068 "Sales Subscription Line"
             until TempSalesServiceCommitmentBuff.Next() = 0;
     end;
 
-    local procedure IsSalesLineExcludedFromDocumentTotals(SalesSubscriptionLine: Record "Sales Subscription Line"): Boolean
-    var
-        DocumentSalesLine: Record "Sales Line";
+    local procedure IsSalesLineExcludedFromDocumentTotals(): Boolean
     begin
-        if not DocumentSalesLine.Get(SalesSubscriptionLine."Document Type", SalesSubscriptionLine."Document No.", SalesSubscriptionLine."Document Line No.") then
-            exit(false);
-        exit(DocumentSalesLine.IsExcludedFromDocumentTotals());
+        // BC29: "Sales Line".IsExcludedFromDocumentTotals() exists from BC30 on; as on releases/29.x, no line is excluded.
+        exit(false);
     end;
 
     local procedure CreateTempSalesServiceCommitmentBuffForSalesServiceCommitment(SalesServiceCommitment: Record "Sales Subscription Line";
