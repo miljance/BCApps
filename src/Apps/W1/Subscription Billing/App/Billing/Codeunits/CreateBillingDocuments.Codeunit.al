@@ -335,6 +335,8 @@ codeunit 8060 "Create Billing Documents"
             UsageDataBilling.SetRange("Document Type", Enum::"Usage Based Billing Doc. Type"::None);
             UsageDataBilling.SetRange("Document No.", '');
             UsageDataBilling.ExcludeProcessingStatusError();
+            UsageDataBilling.SetFilter("Charge Start Date", '>=%1', TempBillingLine."Billing from");
+            UsageDataBilling.SetFilter("Charge End Date", '<=%1', CalcDate('<1D>', TempBillingLine."Billing to"));
             if UsageDataBilling.FindSet() then begin
                 BillingLineNoByTempEntryNo.Get(TempBillingLine."Entry No.", BillingLineNo);
                 repeat
@@ -485,6 +487,8 @@ codeunit 8060 "Create Billing Documents"
         UsageDataBilling.SetRange("Document Type", Enum::"Usage Based Billing Doc. Type"::None);
         UsageDataBilling.SetRange("Document No.", '');
         UsageDataBilling.ExcludeProcessingStatusError();
+        UsageDataBilling.SetFilter("Charge Start Date", '>=%1', TempBillingLine."Billing from");
+        UsageDataBilling.SetFilter("Charge End Date", '<=%1', CalcDate('<1D>', TempBillingLine."Billing to"));
         if UsageDataBilling.FindSet() then begin
             BillingLineNoByTempEntryNo.Get(TempBillingLine."Entry No.", BillingLineNo);
             repeat
